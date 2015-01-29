@@ -99,3 +99,7 @@ Return the product with the given pid.
 ### `GET /get_dependencies/{pid}`
 
 Get the entire workflow graph containing the product with the given pid.
+
+### `GET /search/{text}`
+
+Search products for the given text, which can match a product pid, state, event, or message.
