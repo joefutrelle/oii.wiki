@@ -47,4 +47,55 @@ Update the product. Form data can specify any of the same properties as `/create
 
 ### `POST/PUT /depend/{downstream pid}`
 
-Assert a dependency between 
+Assert a dependency between a downstream product and an upstream product. If either product does not exist it will be created with default values. Form data can include
+
+* `upstream`: the pid of the upstream product (no default, must be provided)
+* `role`: the dependency role name (default: "any")
+* `state`: the downstream product's state (default: "waiting")
+
+If the upstream product does not exist it will be created and given the state "available" and event "implicit_create"
+
+### `GET/POST /get_all[/{role}]*`
+
+Find all products which are in the given state and whose upstream dependencies are all in the given state for the given roles. States must be specified with the following form params:
+
+* `state`: downstream product state (default any)
+* `upstream_state`: upstream product state (default any)
+
+### `GET/POST /start_next[/{role}]*`
+
+This method allows a client to atomically change the state of a single product whose immediate upstream products are all in the given state. Normally, this is used to find, for the given roles, a product that is in the state "waiting" and whose immediate upstream products are all in the state "available", and place the waiting product in the "running" state. That is, start a job, and prevent any other client from simultaneously starting that job. Form parameters include:
+
+* `state`: the state the downstream product must be in before starting it (default "waiting")
+* `upstream_state`: the state the upstream products must be in before starting it (default "available")
+
+### `POST/PATCH /update_if/{pid}`
+
+Update the given product, but only if it is in the given state. Parameters:
+
+* `state`: the state the product must be in (default: "waiting")
+* `new_state`: the new state if updating is successful (default: "running")
+* `event`: an event name (default none)
+* `message`: a message (default none)
+* `ttl`: a time-to-live (default forever)
+
+### `POST/DELETE /expire`
+
+Update all products that have outlived their time-to-live and place them in the specified state. Params:
+
+* `new_state`: the state (default: "waiting")
+* `event`: the event (default "expired"
+* `message`: the message (default none)
+* `ttl`: new ttl
+
+### `GET /most_recent[/{n}]`
+
+Return the products with the most recent events, limited to n results (default 25)
+
+### `GET /get_product/{pid}`
+
+Return the product with the given pid.
+
+### `GET /get_dependencies/{pid}`
+
+Get the entire workflow graph containing the product with the given pid.
