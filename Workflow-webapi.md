@@ -11,13 +11,15 @@ Product state changes are called events. Events occur at specific times and have
 
 Finally, products have a time-to-live, which is a number of seconds before they expire. When products expire, they are put in a specified expired state (e.g., "waiting").
 
+Products may depend on other products. The product that depends on another one is called a downstream product and the product it depends on is called an upstream product. Each dependency (between a single downstream product and single upstream product) is also associated with a role name. For example a product representing a composited image might depend on a background image and a foreground image, in which case "background" and "foreground" could be used as role names.
+
 # Methods
 
-## `GET /wakeup[/{key}]`
+### `GET /wakeup[/{key}]`
 
 Wake up asynchronous workers, with an optional wakeup key. Workers can interpret the key however they want; it's best used the way topics are using in AMQP systems, as a way of ignoring irrelevant work.
 
-## `GET/PUT/POST /create/{pid}`
+### `GET/PUT/POST /create/{pid}`
 
 Create a product with the given pid. Form data can specify the following properties:
 
@@ -26,15 +28,15 @@ Create a product with the given pid. Form data can specify the following propert
 * `message`: a message associated with the event (default: none)
 * `ttl`: a time-to-live, in seconds
 
-## `GET/POST/DELETE /delete/{pid}`
+### `GET/POST/DELETE /delete/{pid}`
 
 Delete the product with the given pid. All state information is immediately discarded.
 
-## `GET/POST/DELETE /delete_tree/{pid}`
+### `GET/POST/DELETE /delete_tree/{pid}`
 
 Delete the product and all of the products it depends on, and all of the products those products depends on, etc.
 
-## `POST/PATCH /update/{pid}`
+### `POST/PATCH /update/{pid}`
 
 Update the product. Form data can specify any of the same properties as `/create`, except the defaults are different, as follows:
 
@@ -42,3 +44,7 @@ Update the product. Form data can specify any of the same properties as `/create
 * `state`: "running"
 * `message`: none
 * `ttl`: never expire
+
+### `POST/PUT /depend/{downstream pid}`
+
+Assert a dependency between 
