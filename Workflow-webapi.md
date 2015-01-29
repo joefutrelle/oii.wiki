@@ -17,9 +17,28 @@ Finally, products have a time-to-live, which is a number of seconds before they 
 
 Wake up asynchronous workers, with an optional wakeup key. Workers can interpret the key however they want; it's best used the way topics are using in AMQP systems, as a way of ignoring irrelevant work.
 
-## `PUT /create/{pid}` + form data
+## `GET/PUT/POST /create/{pid}`
 
-Create a product with the given ID. Form data can specify the following properties:
+Create a product with the given pid. Form data can specify the following properties:
 
 * `state`: the state that the product is in (default: "available")
-* `event`: blah
+* `event`: the event that most recently ocurred (default: "created")
+* `message`: a message associated with the event (default: none)
+* `ttl`: a time-to-live, in seconds
+
+## `GET/POST/DELETE /delete/{pid}`
+
+Delete the product with the given pid. All state information is immediately discarded.
+
+## `GET/POST/DELETE /delete_tree/{pid}`
+
+Delete the product and all of the products it depends on, and all of the products those products depends on, etc.
+
+## `POST/PATCH /update/{pid}`
+
+Update the product. Form data can specify any of the same properties as `/create`, except the defaults are different, as follows:
+
+* `event`: "heartbeat"
+* `state`: "running"
+* `message`: none
+* `ttl`: never expire
