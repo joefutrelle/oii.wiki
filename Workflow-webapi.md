@@ -102,4 +102,4 @@ Get the entire workflow graph containing the product with the given pid.
 
 ### `GET /search/{text}`
 
-Search products for the given text, which can match a product pid, state, event, or message.
+Search products for the given text, which can partially match a product pid, state, event, or message.
