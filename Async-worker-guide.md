@@ -1,6 +1,6 @@
 Here's a skeleton application using async wakeup and workflow client APIs.
 
-The worker finds work based on the roles it is configured with. Conceptually roles name the inputs of a worker's job, and each role is associated with a single upstream product.
+The worker finds work based on the roles it is configured with by calling `start_all`. Conceptually roles name the inputs of a worker's job, and each role is associated with a single upstream product.
 
 It's possible to write workers that periodically poll the workflow service for jobs, but this version uses an asynchronous notification system backed by RabbitMQ. Note that you must import `async` in addition to `wakeup_task` for async notification to work, as shown in this example.
 
