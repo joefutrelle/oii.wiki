@@ -9,7 +9,7 @@ A workflow is a graph of product dependencies. The workflow service manages info
 
 Product state changes are called events. Events occur at specific times and have an event name and optional message associated with them.
 
-Finally, products have a time-to-live, which is a number of seconds before they expire. When products expire, they are put in a specified expired state (e.g., "waiting").
+Finally, products have a time-to-live, which is a number of seconds before they expire. When products expire, they are put in a specified expired state (e.g., "waiting"). A product can have a time-to-live of -1 (aka `FOREVER`), in which case it will never expire.
 
 Products may depend on other products. The product that depends on another one is called a downstream product and the product it depends on is called an upstream product. Each dependency (between a single downstream product and single upstream product) is also associated with a role name. For example a product representing a composited image might depend on a background image and a foreground image, in which case "background" and "foreground" could be used as role names.
 
