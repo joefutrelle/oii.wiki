@@ -55,7 +55,7 @@ Assert a dependency between a downstream product and an upstream product. If eit
 
 If the upstream product does not exist it will be created and given the state "available" and event "implicit_create"
 
-### `GET/POST /get_all[/{role}]*`
+### `GET/POST /downstream[/{role}]*`
 
 Find all products which are in the given state and whose upstream dependencies are all in the given state for the given roles. States must be specified with the following form params:
 
@@ -92,11 +92,11 @@ Update all products that have outlived their time-to-live and place them in the 
 
 Return the products with the most recent events, limited to n results (default 25)
 
-### `GET /get_product/{pid}`
+### `GET /get/{pid}`
 
 Return the product with the given pid.
 
-### `GET /get_dependencies/{pid}`
+### `GET /get_graph/{pid}`
 
 Get the entire workflow graph containing the product with the given pid.
 
