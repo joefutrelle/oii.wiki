@@ -7,6 +7,8 @@ A workflow is a graph of product dependencies. The workflow service manages info
 * "running": the product is currently in the process of being produced, but is not available yet
 * "error": a failure has occurred while attempting to produce a product
 
+Any string can be used as a state, but the above short words are used as defaults in several places in the API.
+
 Product state changes are called events. Events occur at specific times and have an event name and optional message associated with them.
 
 Finally, products have a time-to-live, which is a number of seconds before they expire. When products expire, they are put in a specified expired state (e.g., "waiting"). A product can have a time-to-live of -1 (aka `FOREVER`), in which case it will never expire.
